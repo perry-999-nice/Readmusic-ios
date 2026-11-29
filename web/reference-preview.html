@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手机编辑器预览</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#dce0e6}body{display:grid;place-items:center}.device{position:relative;width:390px;height:844px;overflow:hidden;background:white;box-shadow:0 10px 50px #17203330}iframe{display:block;position:absolute;inset:0;width:390px;height:844px;border:0;transform-origin:top left}.preview-status{position:absolute;top:0;left:0;right:0;height:45px;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:0 28px 0 40px;color:#050505;background:#fff;font:600 17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;pointer-events:none}.status-icons{display:flex;align-items:center;gap:7px}.status-icons svg{width:18px;height:15px}.battery{width:25px;height:13px;border-radius:4px;background:linear-gradient(90deg,#111 25%,#b9bbc0 25%);color:#fff;font-size:11px;text-align:center;line-height:13px}.home-pill{position:absolute;z-index:2;bottom:9px;left:50%;width:139px;height:5px;border-radius:8px;transform:translateX(-50%);background:#050505;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="device">
+<iframe src="index.html?demo=1" title="实际手机编辑器" width="390" height="844"></iframe>
+<div class="preview-status" aria-hidden="true"><span>21:08</span><span class="status-icons"><svg viewBox="0 0 20 15"><path d="M2 14V10M7 14V7M12 14V4M17 14V1" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 14V1" stroke="#bbb" stroke-width="3"/></svg><svg viewBox="0 0 20 15"><path d="M1 4C6-1 14-1 19 4M4 8c4-4 8-4 12 0m-9 3c2-2 4-2 6 0m-3 3h.01" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span class="battery">25</span></span></div>
+<div class="home-pill" aria-hidden="true"></div>
+</div>
+<script>
+const device=document.querySelector('.device');const frame=document.querySelector('iframe');const status=document.querySelector('.preview-status');const pill=document.querySelector('.home-pill');
+function fit(){const scale=Math.min(1,innerWidth/390,innerHeight/844);device.style.width=390*scale+'px';device.style.height=844*scale+'px';frame.style.transform='scale('+scale+')';status.style.width='390px';status.style.transformOrigin='top left';status.style.transform='scale('+scale+')';pill.style.width=139*scale+'px';pill.style.height=5*scale+'px';pill.style.bottom=9*scale+'px'}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

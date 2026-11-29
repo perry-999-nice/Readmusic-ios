@@ -1,0 +1,14 @@
+{
+  "family": "Bravura",
+  "postscriptName": "Bravura",
+  "sourceArchive": "来音制谱-3.8.0.ipa",
+  "entry": "Payload/Runner.app/Frameworks/App.framework/flutter_assets/packages/flutter_sdk_music_score/assets/fonts/Bravura.otf",
+  "bytes": 585752,
+  "sha256": "691e6c058d221cecfef49378dc3997afbfccddf2682b9e8421b8f7a4e4670402",
+  "fontModified": false,
+  "license": "SIL Open Font License 1.1",
+  "licenseSource": "complete embedded OpenType name ID 13 (identical copyright/license also in ID 0)",
+  "copyright": "Copyright © 2020, Steinberg Media Technologies GmbH, with Reserved Font Name Bravura.",
+  "portableModule": "../music-font.js",
+  "moduleEncoding": "base64 of identical OTF bytes; no font subsetting or modification"
+}
