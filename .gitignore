@@ -1,0 +1,18 @@
+# Xcode and local signing/build products
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.ipa
+*.xcarchive/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Temporary local test script
+tmp.js
+
+# macOS metadata
+.DS_Store
