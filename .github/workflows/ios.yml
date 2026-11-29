@@ -1,1 +1,82 @@
+name: iOS unsigned IPA
 
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run independent score tests
+        run: npm test
+
+      - name: Run package verifier tests
+        run: python tests/package_test.py -v
+
+      - name: Build unsigned iPhone app
+        run: >-
+          xcodebuild
+          -project ios/ScoreLab.xcodeproj
+          -scheme ScoreLab
+          -configuration Release
+          -sdk iphoneos
+          -destination 'generic/platform=iOS'
+          -derivedDataPath build/DerivedData
+          ARCHS=arm64
+          ONLY_ACTIVE_ARCH=NO
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+          CODE_SIGN_IDENTITY=
+          build
+
+      - name: Package and verify unsigned IPA
+        run: |
+          mkdir -p build/package/Payload
+          ditto build/DerivedData/Build/Products/Release-iphoneos/ScoreLab.app build/package/Payload/ScoreLab.app
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+
+          root = Path("build/package")
+          destination = Path("build/ScoreLab.ipa")
+          with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+              for path in sorted(root.rglob("*")):
+                  if path.is_file():
+                      archive.write(path, path.relative_to(root).as_posix())
+          PY
+          python scripts/verify_package.py build/ScoreLab.ipa
+          shasum -a 256 build/ScoreLab.ipa > build/SHA256SUMS.txt
+          cat build/SHA256SUMS.txt
+
+      - name: Upload IPA and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScoreLab-iOS-${{ github.run_number }}
+          path: |
+            build/ScoreLab.ipa
+            build/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
